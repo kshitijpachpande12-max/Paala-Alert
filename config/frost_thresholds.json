@@ -1,0 +1,58 @@
+{
+  "_note": "Agronomic thresholds for night frost risk scoring. DO NOT treat as validated. Confirm each value before production use.",
+  "units": {
+    "temperature": "C",
+    "wind_speed": "km/h",
+    "cloud_cover": "%"
+  },
+  "bands": {
+    "safe_max_score": {
+      "value": 34,
+      "source": "TODO: confirm band cutoffs with agronomist / local IMD agromet guidance"
+    },
+    "watch_max_score": {
+      "value": 64,
+      "source": "TODO: confirm band cutoffs with agronomist / local IMD agromet guidance"
+    }
+  },
+  "indicators": {
+    "min_temperature_c": {
+      "description": "Forecast minimum air temperature near crop height for the night.",
+      "thresholds": [
+        {"op": "<=", "value": 0, "points": 40, "source": "TODO: confirm against FAO Frost Protection: Fundamentals, Practice and Economics (Snyder & de Melo-Abreu, 2005) and local crop guidance"},
+        {"op": "<=", "value": 2, "points": 30, "source": "TODO: confirm against FAO Frost Protection: Fundamentals, Practice and Economics (Snyder & de Melo-Abreu, 2005) and local crop guidance"},
+        {"op": "<=", "value": 4, "points": 15, "source": "TODO: confirm against FAO Frost Protection: Fundamentals, Practice and Economics (Snyder & de Melo-Abreu, 2005) and local crop guidance"},
+        {"op": ">", "value": 4, "points": 0, "source": "TODO: confirm against FAO Frost Protection: Fundamentals, Practice and Economics (Snyder & de Melo-Abreu, 2005) and local crop guidance"}
+      ]
+    },
+    "dew_point_c": {
+      "description": "Dew point; lower dew point indicates drier air and stronger radiative cooling potential.",
+      "thresholds": [
+        {"op": "<=", "value": -2, "points": 20, "source": "TODO: confirm with agronomist / FAO frost protection references"},
+        {"op": "<=", "value": 0, "points": 12, "source": "TODO: confirm with agronomist / FAO frost protection references"},
+        {"op": "<=", "value": 2, "points": 5, "source": "TODO: confirm with agronomist / FAO frost protection references"},
+        {"op": ">", "value": 2, "points": 0, "source": "TODO: confirm with agronomist / FAO frost protection references"}
+      ]
+    },
+    "wind_speed_kmh": {
+      "description": "Night wind speed; calm winds favor radiation frost.",
+      "thresholds": [
+        {"op": "<=", "value": 3, "points": 20, "source": "TODO: confirm calm-wind threshold with agronomist / FAO frost protection references"},
+        {"op": "<=", "value": 8, "points": 10, "source": "TODO: confirm with agronomist / FAO frost protection references"},
+        {"op": ">", "value": 8, "points": 0, "source": "TODO: confirm with agronomist / FAO frost protection references"}
+      ]
+    },
+    "cloud_cover_pct": {
+      "description": "Cloud cover; clear skies increase radiative heat loss.",
+      "thresholds": [
+        {"op": "<=", "value": 20, "points": 20, "source": "TODO: confirm clear-sky threshold with agronomist / FAO frost protection references"},
+        {"op": "<=", "value": 50, "points": 10, "source": "TODO: confirm with agronomist / FAO frost protection references"},
+        {"op": ">", "value": 50, "points": 0, "source": "TODO: confirm with agronomist / FAO frost protection references"}
+      ]
+    }
+  },
+  "missing_data_policy": {
+    "value": "no_alert",
+    "source": "Product rule: never send an alert based on missing weather data."
+  }
+}
